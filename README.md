@@ -1,7 +1,7 @@
 <div align="center">
   <h1>DictoNode</h1>
   <p><strong>Insanely Fast, 100% Local, Privacy-First AI Dictation for macOS.</strong></p>
-  <p><i>The open-source alternative to Wispr Flow.</i></p>
+  <p><i>The open-source alternative to expensive cloud Dictation Apps</i></p>
 
   <p>
     <a href="https://github.com/andreasbecherer/DictoNode/releases/latest"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white"/></a>
