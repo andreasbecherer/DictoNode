@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DictoNode Local</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-color: #0d0d12;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #4F46E5;
+            --primary-glow: rgba(79, 70, 229, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            /* Background gradient glow */
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+        }
+
+        /* Custom Titlebar for Mac */
+        .titlebar {
+            height: 38px;
+            -webkit-app-region: drag;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            padding-left: 80px;
+            /* Space for mac traffic lights */
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--card-border);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        /* Beautiful Glass Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: 600;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Status Section */
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            background-color: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .dot.inactive {
+            background-color: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: rgba(79, 70, 229, 0.2);
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(79, 70, 229, 0.4);
+        }
+
+        .action-btn.recording {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            animation: pulseUI 2s infinite;
+        }
+
+        .action-btn.recording:hover {
+            background: rgba(239, 68, 68, 0.4);
+        }
+
+        @keyframes pulseUI {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        /* Keybinding styling */
+        kbd {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        /* Log Output */
+        .log-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .log-header {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .logs {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px;
+            font-family: 'Menlo', monospace;
+            font-size: 12px;
+            color: #fff;
+            overflow-y: auto;
+            flex: 1;
+            height: 150px;
+        }
+
+        .log-entry {
+            margin-bottom: 8px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .log-entry.system {
+            color: #94a3b8;
+        }
+
+        .log-entry.success {
+            color: var(--success);
+        }
+
+        .log-entry.action {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="titlebar">
+        DictoNode Engine
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1>DictoNode Local Engine</h1>
+            <p>Your fully private, sub-second dictation system powered by Faster-Whisper and Ollama.</p>
+
+            <div class="status-row">
+                <div>
+                    <p style="margin-bottom: 4px; font-size: 12px;">Global Shortcut</p>
+                    <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>R</kbd>
+                </div>
+                <div class="status-indicator">
+                    <div class="dot active"></div>
+                    <span style="color: var(--success);">Engine Running</span>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+                <button id="record-btn" class="action-btn">
+                    🎙️ Start Recording
+                </button>
+                <p style="font-size: 11px; opacity: 0.6; text-align: right;">Manual UI recordings<br>copy to clipboard.
+                </p>
+            </div>
+        </div>
+
+        <div class="log-container">
+            <div class="log-header">Recent Activity</div>
+            <div class="logs" id="logs">
+                <div class="log-entry system">[System] Engine initialized. Waiting for hotkey.</div>
+                <div class="log-entry system">[System] Python Backend pinged successfully.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./dashboard.js"></script>
+</body>
+
+</html>

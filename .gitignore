@@ -1,0 +1,42 @@
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node
+UI/node_modules/
+UI/dist/
+npm-debug.log
+yarn-error.log
+
+# Python
+Engine/venv/
+Engine/__pycache__/
+Engine/build/
+Engine/dist/
+*.pyc
+*.pyo
+*.pyd
+
+# Whisper Models (HuggingFace cache, etc)
+~/.cache/huggingface/
+Models/
+
+# IDEs and environments
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build/Packaging
+UI/out/
+build/
+dist/
+*.dmg
+*.app/
+*.exe
+*.o
+*.obj
+
+# Local temp files
+/tmp/
